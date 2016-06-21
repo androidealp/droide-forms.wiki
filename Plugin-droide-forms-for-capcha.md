@@ -4,7 +4,7 @@ This plugin is an example of how to extend the droide-forms.
 Firstly you create a plugin for droideforms plugins\droideforms\captcha\capcha.php
 The plugin will make your custom captha to working your forms.
 
-* onDroideformsInit = Init your image capcha in $this->generateImage()
+* onDroideformsInit = Init your Trigger image capcha in $this->generateImage()
 * $this->generateImage() = your custom method for make capcha
 * onDroideformsAddvalidate = Trigger for to create your custom validate.
 
@@ -77,4 +77,32 @@ class plgDroideformsCaptcha extends JPlugin{
 }
 
 ```
+
+In your custom html forms in templates\[theme]\html\mod_droideforms\customform.php, insert the tag image.
+
+```html
+
+<img src="index.php?imgjpg=1" class="mycustomclass" />
+
+```
+
+End Symply tests send!
+
+Obs: If your extension is not work, set $log the method and view in console.log the return:
+
+```php
+
+public function onDroideformsAddvalidate($post, $validFiltros, &$errors, &$log)
+  {
+    ///....
+    if(error || info || warning){
+      $log[] = 'Mey error or info here!';
+    }
+  ///....
+}
+
+```
+
+
+
 

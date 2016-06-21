@@ -86,7 +86,7 @@ In your custom html forms in templates\[theme]\html\mod_droideforms\customform.p
 
 ```
 
-End Symply tests send!
+And send symply tests!
 
 Obs: If your extension is not work, set $log the method and view in console.log the return:
 

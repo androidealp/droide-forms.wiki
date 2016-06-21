@@ -4,6 +4,10 @@ This plugin is an example of how to extend the droide-forms.
 Firstly you create a plugin for droideforms plugins\droideforms\captcha\capcha.php
 The plugin will make your custom captha to working your forms.
 
+onDroideformsInit = Init your image capcha in $this->generateImage()
+$this->generateImage() = your custom method for make capcha
+onDroideformsAddvalidate = Trigger for to create your custom validate.
+
 ```php
 <?php
 

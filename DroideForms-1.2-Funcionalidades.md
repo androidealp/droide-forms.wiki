@@ -1,0 +1,167 @@
+Agora no droide-forms 1.2, foi aplicado recursos novos para melhorar o envio e construção de código.
+
+**Release:**
+* layout de envio Dinâmico (uso de atributos nas tags com manipulação dom)
+* Ampliação da librarie javascript sendDroideForms novos eventos (droideclear,droideclone, droideonoff, droidecep)
+
+## layout de envio Dinâmico
+
+Eu criei uma lib chamada DroideLayout, esta lib controla os dom do layout de envio, com isso é possível fazer uma construção limpa de envio com recursos programados, possibilitando ocultar ou exibir campos antes do envio, clonar elementos para multiplos fileds.
+
+Para Utilizar este recursos foram definidos campos reservados para manipulação do dom, que são:
+
+### data-elemento
+Agora este campo é obrigatório na versão 1.2 do droide-forms, ele é responsável para informar ao dom que neste campo existe uma variável que será substituída por um valor, isso se fez necessário por conta de recursos de clonagem e funções dentro do layout.
+```html
+<p data-elemento="name"><strong>Name:</strong> {name}</p>
+<p data-elemento="phone">Phone: {phone}</p>
+<p data-elemento="email">Email: {email}</p>
+```
+
+
+### data-turnon
+
+Este atributo permite verificar se o campo foi clicado ou selecionado, e ativa os campos se for verdadeiro.
+
+```html
+<div data-turnon="tp_pessoa==Yes">
+    <p data-elemento="cpf">CPF: {cpf}</p>
+</div>
+<div data-turnon="check_name==Ok">
+    <p data-elemento="name">Name: {name}</p>
+  </div>
+```
+
+No código acima ativamos a div quando o campo tp_pessoa for Yes, o campo nome será ativado se o campo check_name for iqual a Ok
+
+### data-boxforeach and data-foreach
+
+Estes atributos são importantes para recursos de clone no código html de envio, eles interpretam uma matriz de dados para 
+popular as variáveis definidas em data-foreach.
+
+O data-boxforeach serve para identificar o grupo de elementos que serão clonados, o data-foreach informa que para cada grupo existe determinados campos para replicação.
+
+
+```html
+<div data-boxforeach="div_phones"  style='background:#eee; padding:5px; margin-top:5px; margin:bottom:5px;'>
+        <p data-foreach="name">Name: {name}</p>
+        <p data-foreach="phone">Phone: {phone}</p>
+</div>
+```
+
+Segue exemplo do html de envio:
+
+```html
+<button>ADD New</button>
+<div class="clone">
+   <input type="text" name="div_phones[name][]"  placeholder="Name" />
+   <input type="text" name="div_phones[phone][]"  placeholder="Phone" />
+</div>
+
+```
+
+**Observer que é muito importante definir o nome que está no boxforeach dentro do field name, e o campo como matrix para funcionar corretamente, estes dados serão tratados pela lib DroideLayout e precisão estar neste formato.**
+
+
+## librarie javascript sendDroideForms
+
+Para corresponder ao layout foi desenvolvido eventos prontos para dinamismo no formulário.
+
+
+### data-droideonoff
+
+Este campo é importante para ativar ou desativar elementos clicados, ele trabalha bem com radio e checkbox.
+
+```php
+  <?php
+          $pfisicacheck = [
+            'show'=>'#divcpf',
+            'hide'=>'#divcnpj,#divie,#divinsento'
+          ];
+         
+            $pjuridicacheck = [
+            'show'=>'#divcnpj,#divie,#divinsento',
+            'hide'=>'#divcpf'
+          ];
+
+         ?>
+
+<p><label class="uk-margin-small-top"><input type="radio" name="tp_pessoa" data-droideonoff='<?=json_encode($pfisicacheck)?>' value="Pessoa Física"> Pessoa Física</label>
+
+<label class="uk-margin-small-top"><input type="radio" name="tp_pessoa" data-droideonoff='<?=json_encode($pjuridicacheck)?>' checked value="Pessoa Jurídica"> Pessoa Jurídica</label></p>
+
+<input id="divcpf" style="display:none" />
+<input id="divcnpj" style="display:none" />
+<input id="divie" style="display:none" />
+<input id="divinsento" style="display:none" />
+
+```
+
+** os dados são passados para data-droideonoff no formato json, neste dados vocÊ informa os campos que deseja ativar ou desativar nas keys show e hide**
+
+### droideclone
+
+Este campo foi projetado para clonar fields ou box atravez de uma matrix informada.
+
+```php
+ <?php
+  $clone = [
+    'clonar'=>'#object_clone',
+    'in'=>'#areas',
+    'classbox'=>'.subnivel'
+  ];
+
+ ?>
+
+<button type="button" name="button" class="uk-button uk-button-primary" data-droideclone='<?=json_encode($clone)?>'>Add new</button>
+
+```
+**No campo "clonar" deve informar o objeto a ser clonado, o "in" onde irá enviar o clone, o classbox  a classe que será aplicada para cada novo clone **
+
+### droideclear
+
+Recurso para limpar todos os campos do clone, este recurso remove todas as fields inseridas através do clone, informe o elemento do clone que deseja remover.
+
+```html
+<button type="button" name="button" class="uk-button uk-button-default" data-droideclear='#areas'>Clear Clone</button>
+```
+
+### droidecep
+
+Este recurso usa a api do Viacep para trazer os dados de endereço e inseri-los nas fields especificadas por matriz de dados.
+
+```php
+<?php
+         $buscacep2 = [
+           'elcep'=>'.buscaemp-cep',
+           'fieldssearch'=>[
+             'logradouro'=>'.emp-logradouro',
+             'complemento'=>'.emp-complemento',
+             'bairro'=>'.emp-bairro',
+             'localidade'=>'.emp-localidade',
+             'uf'=>'.emp-uf'
+           ]
+         ];
+
+         ?>
+
+<div class="uk-width-1-2">
+            <input class="uk-width-3-4 buscaemp-cep" name="entrega-cep" data-mask="00000-000" type="text" placeholder="CEP"> <span data-buscacep='<?php echo json_encode($buscacep2) ?>' class="uk-button btn-validar uk-button-primary">check CEP</span>
+         </div>
+
+<div class="uk-width-1-2">
+            <input class="uk-width-1-1 emp-bairro" name="entrega-bairro" type="text" placeholder="Bairro">
+         </div>
+
+<input class="uk-width-1-1 emp-logradouro" name="entrega-endereco" type="text" placeholder="Endereço">
+  <input class="uk-width-1-1 emp-localidade" name="entrega-cidade" type="text" placeholder="Cidade">
+......
+```
+
+** É necessário informar os campos que serão preenchidos depois da verificação do cep, pode ser uma classe ou id unico dentro da matriz que será enviada como json. o botão precisa ser especificado na matriz no campo elcep **
+
+
+
+
+
+

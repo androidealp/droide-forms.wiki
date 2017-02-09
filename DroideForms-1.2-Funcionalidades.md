@@ -73,7 +73,7 @@ j(document).ready(function(){
 sendDroideForms.allEvents();
 
 });
-</scripyt>
+</script>
 ```
 
 

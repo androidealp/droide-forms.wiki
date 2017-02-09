@@ -146,7 +146,6 @@ Este recurso usa a api do Viacep para trazer os dados de endereço e inseri-los 
            'elcep'=>'.buscaemp-cep',
            'fieldssearch'=>[
              'logradouro'=>'.emp-logradouro',
-             'complemento'=>'.emp-complemento',
              'bairro'=>'.emp-bairro',
              'localidade'=>'.emp-localidade',
              'uf'=>'.emp-uf'

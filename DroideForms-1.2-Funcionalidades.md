@@ -68,7 +68,7 @@ Segue exemplo do html de envio:
 Para corresponder ao layout foi desenvolvido eventos prontos para dinamismo no formulário.
 
 
-### data-droideonoff
+### data-droideenable
 
 Este campo é importante para ativar ou desativar elementos clicados, ele trabalha bem com radio e checkbox.
 

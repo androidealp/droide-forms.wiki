@@ -69,6 +69,7 @@ Para corresponder ao layout foi desenvolvido eventos prontos para dinamismo no f
 
 ```html
 <script>
+var j = jQuery.noConflict();
 j(document).ready(function(){
 sendDroideForms.allEvents();
 

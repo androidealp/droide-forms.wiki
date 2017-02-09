@@ -97,7 +97,7 @@ Este campo é importante para ativar ou desativar elementos clicados, ele trabal
 
 ```
 
-** os dados são passados para data-droideonoff no formato json, neste dados vocÊ informa os campos que deseja ativar ou desativar nas keys show e hide**
+** os dados são passados para data-droideenable no formato json, neste dados você informa os campos que deseja ativar ou desativar nas keys show e hide**
 
 ### droideclone
 

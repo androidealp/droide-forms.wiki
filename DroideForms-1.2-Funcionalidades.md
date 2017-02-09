@@ -65,7 +65,13 @@ Segue exemplo do html de envio:
 
 ## librarie javascript sendDroideForms
 
-Para corresponder ao layout foi desenvolvido eventos prontos para dinamismo no formulário.
+Para corresponder ao layout foi desenvolvido eventos prontos para dinamismo no formulário, caso deseja utilizar é necessário a ativação do evento 
+
+```html
+j(document).ready(function(){
+sendDroideForms.allEvents();
+});
+```
 
 
 ### data-droideenable

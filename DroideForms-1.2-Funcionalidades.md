@@ -109,6 +109,34 @@ Este campo é importante para ativar ou desativar elementos clicados, ele trabal
 
 ** os dados são passados para data-droideenable no formato json, neste dados você informa os campos que deseja ativar ou desativar nas keys show e hide**
 
+### droideonoff
+
+droideonoff é ideal para campos selects, tem praticamente a mesma funcionalidade que o droideenable porém você consegue distinguir se o valor será igual o diferente no option.
+
+```html
+<?php 
+  $select = [
+                'equal'=>[
+                  'opt'=>'optionvalue',
+                  'on'=>"input[value='Hot Fuzz']"
+                ],
+                'diferent'=>[
+                  'opt'=>'optionvalue',
+                  'off'=>'input[value='Hot Fuzz']'
+                ]
+              
+              ];
+?>
+
+ <select class="uk-width-1-1" name="optionname" data-turnonoff='<?=json_encode($select)?>'>
+                <option value="">teste</option>
+                <option value="optionvalue">Valor1</option>
+                <option value="optionvalue1">Valor2</option>
+                <option value="optionvalue2">Valor3</option>
+             </select>
+
+```
+
 ### droideclone
 
 Este campo foi projetado para clonar fields ou box atravez de uma matrix informada.

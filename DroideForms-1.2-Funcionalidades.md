@@ -146,7 +146,7 @@ Este recurso usa a api do Viacep para trazer os dados de endereço e inseri-los 
          ?>
 
 <div class="uk-width-1-2">
-            <input class="uk-width-3-4 buscaemp-cep" name="entrega-cep" data-mask="00000-000" type="text" placeholder="CEP"> <span data-buscacep='<?php echo json_encode($buscacep2) ?>' class="uk-button btn-validar uk-button-primary">check CEP</span>
+            <input class="uk-width-3-4 buscaemp-cep" name="entrega-cep" data-mask="00000-000" type="text" placeholder="CEP"> <span data-droidecep='<?php echo json_encode($buscacep2) ?>' class="uk-button btn-validar uk-button-primary">check CEP</span>
          </div>
 
 <div class="uk-width-1-2">

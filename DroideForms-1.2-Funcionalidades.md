@@ -228,7 +228,7 @@ public function onDroideformsBeforePublisheLayout(&$module, &$layout, &$post, &$
 
         if(!$mApi->conn())
         {
-            $returnTrigger['error_api'] =  "minha api retornou erro de connection"
+            $returnTrigger['error_api'] =  "minha api retornou erro de connection";
         }
  }
 
@@ -248,4 +248,47 @@ public function onDroideformsBeforeReturn(&$module,  &$return, &$returnTrigger, 
 
 ```
 
+Existem novos métodos de validação no javascript: sendDroideForms.validador_cpf(cpf); sendDroideForms.validar_cnpj(cnpj); sendDroideForms.validador_data_nornal(data); sendDroideForms.validador_data();
+
+Eles são responsáveis para validar cpf, cnpj e data, a data tem dois métodos pois o validador_data verifica além dos campos válidos se a idade está entre 18 e 105 anos, muito usado para formulários que precisam detectar se o utilizador tem entre 18 e 105 anos.
+
+## Instancia sendDroideForms
+
+O javascript foi construído como modulo javascript para ser simplesmente modificado. 
+Veja um exemplo atribuido no layout de formulário
+
+```html
+<scripttype="text/javascript">
+var j = jQuery.noConflict();
+
+ // aqui eu modifico a class dos erros
+ sendDroideForms.alert_class = 'uk-alert uk-alert-';
+ // a forma como exibe o load na pagina
+ sendDroideForms.divLoad = function(){
+ 	return "<p class='uk-text-center'><i class='uk-icon-spinner uk-icon-spin'></i></p>";
+ };
+// uma validação personalizada para data de nascimento usando o metodo acima
+j(document).on('blur','.dt_nasc',function(e){
+	var valor = j(this).val();
+	validador = sendDroideForms.validador_data(valor);
+	if(!validador && j(this).val() != '')
+	{
+                // metodo de alert de erro personalizado
+		sendDroideForms.alert(j(this), "A data de nascimento é invalida ou inferior a 18 anos");
+	}
+
+ });
+// validacao de cpf
+j(document).on('blur','.cpf',function(e){
+	if(!sendDroideForms.validador_cpf(j(this).val()) && j(this).val() != '')
+	{
+                // metodo de alert de erro personalizado
+		sendDroideForms.alert(j(this), " O CPF é inválido");
+	}
+});
+
+</script>
+
+``` 
+ 
 

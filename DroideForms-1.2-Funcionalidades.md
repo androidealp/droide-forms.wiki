@@ -6,7 +6,7 @@ Agora no droide-forms 1.2, foi aplicado recursos novos para melhorar o envio e c
 
 ## layout de envio Dinâmico
 
-Eu criei uma lib chamada DroideLayout, esta lib controla os dom do layout de envio, com isso é possível fazer uma construção limpa de envio com recursos programados, possibilitando ocultar ou exibir campos antes do envio, clonar elementos para multiplos fileds.
+Criado uma lib chamada DroideLayout, esta lib controla os dom do layout de envio, com isso é possível fazer uma construção limpa de envio com recursos programados, possibilitando ocultar ou exibir campos antes do envio, clonar elementos para múltiplos fileds.
 
 Para Utilizar este recursos foram definidos campos reservados para manipulação do dom, que são:
 
@@ -197,8 +197,55 @@ Este recurso usa a api do Viacep para trazer os dados de endereço e inseri-los 
 
 ** É necessário informar os campos que serão preenchidos depois da verificação do cep, pode ser uma classe ou id unico dentro da matriz que será enviada como json. o botão precisa ser especificado na matriz no campo elcep **
 
+## (novos recursos somente para v1.2.3)
 
+Adicionado um novo trigger chamado: onDroideformsBeforeReturn, ele é útil para lidar com os resultados pós atribuição no $return de erros.
 
+* Como usá-lo:* 
+Crie um plugin que esteja no grupo droideforms, e construa desta forma:
+```php
 
+public function onDroideformsBeforeReturn(&$module,  &$return, &$returnTrigger, &$log)
+{
+   $newreturn = json_decode($return);
+    $newreturn.error = 1;
+    $newreturn.msn[] = "new error";
+    $return = json_encode($newreturn);
+
+}
+
+```
+
+*obs: o &$returnTrigger é um array vazio por padrão, porém pode ser manipulado pelo trigger onDroideformsBeforePublisheLayout que é antes de implementar um layout, e tratado pelo onDroideformsBeforeReturn
+
+*Segue exemplo:* 
+```php
+public function onDroideformsBeforePublisheLayout(&$module, &$layout, &$post, &$log, &$returnTrigger)
+ {
+
+        include_once(JPATH_ROOT.'/plugins'.'/droideforms'.'/droideapi'.'/minhaapilogica.php');
+        $mApi = new MinhaApi();
+
+        if(!$mApi->conn())
+        {
+            $returnTrigger['error_api'] =  "minha api retornou erro de connection"
+        }
+ }
+
+public function onDroideformsBeforeReturn(&$module,  &$return, &$returnTrigger, &$log)
+{
+
+  if(isset($returnTrigger['error_api']))
+  {
+      $newreturn = json_decode($return);
+      $newreturn.error = 1;
+      $newreturn.msn[] = $returnTrigger['error_api'];
+       $return = json_encode($newreturn);
+  }
+   
+
+}
+
+```
 
 

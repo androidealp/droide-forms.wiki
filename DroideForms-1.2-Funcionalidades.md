@@ -258,7 +258,7 @@ O javascript foi construído como modulo javascript para ser simplesmente modifi
 Veja um exemplo atribuido no layout de formulário
 
 ```html
-<scripttype="text/javascript">
+<script type="text/javascript">
 var j = jQuery.noConflict();
 
  // aqui eu modifico a class dos erros

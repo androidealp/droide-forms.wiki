@@ -96,9 +96,9 @@ Este campo é importante para ativar ou desativar elementos clicados, ele trabal
 
          ?>
 
-<p><label class="uk-margin-small-top"><input type="radio" name="tp_pessoa" data-droideonoff='<?=json_encode($pfisicacheck)?>' value="Pessoa Física"> Pessoa Física</label>
+<p><label class="uk-margin-small-top"><input type="radio" name="tp_pessoa" data-droideenable='<?=json_encode($pfisicacheck)?>' value="Pessoa Física"> Pessoa Física</label>
 
-<label class="uk-margin-small-top"><input type="radio" name="tp_pessoa" data-droideonoff='<?=json_encode($pjuridicacheck)?>' checked value="Pessoa Jurídica"> Pessoa Jurídica</label></p>
+<label class="uk-margin-small-top"><input type="radio" name="tp_pessoa" data-droideenable='<?=json_encode($pjuridicacheck)?>' checked value="Pessoa Jurídica"> Pessoa Jurídica</label></p>
 
 <input id="divcpf" style="display:none" />
 <input id="divcnpj" style="display:none" />

@@ -49,6 +49,17 @@ O data-boxforeach serve para identificar o grupo de elementos que serão clonado
 </div>
 ```
 
+### data-elemento="mensagem_retorno"
+Este recurso é ideal para a mensagem do destinatário, onde pega o retorno de sucesso e coloca no layout de envio
+
+Segue exemplo para o destinatário:
+
+```
+<p data-elemento="nome">Prezado cliente {nome},</p>
+<p><strong data-elemento="mensagem_retorno">{mensagem_retorno}</strong></p>
+
+```
+
 Segue exemplo do html de envio:
 
 ```html

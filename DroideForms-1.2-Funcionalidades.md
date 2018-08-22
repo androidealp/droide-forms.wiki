@@ -4,6 +4,12 @@ Agora no droide-forms 1.2, foi aplicado recursos novos para melhorar o envio e c
 * layout de envio Dinâmico (uso de atributos nas tags com manipulação dom)
 * Ampliação da librarie javascript sendDroideForms novos eventos (droideclear,droideclone, droideonoff, droidecep)
 
+## Envio para múltiplos e-mails
+
+Existe o recurso de adicionar uma cópia para o remetente customizada, ativando a opção "Remetente recebe Cópia", e customizando a mensagem de retorno em "Cópia para o remetente" você pode usar a variável {mensagem_retorno} para pegar a mensagem de retorno de sucesso, ideal se estiver utilizando um plugin que manipule o trigger onDroideformsbeforeInitRemententeMensagem ou onDroideformsBeforeLayout.
+
+Para receber uma cópia real para multiplos e-mails estáticos, coloque os e-mails no campo "email para" separando os e-mails com ";"
+
 ## layout de envio Dinâmico
 
 Criado uma lib chamada DroideLayout, esta lib controla os dom do layout de envio, com isso é possível fazer uma construção limpa de envio com recursos programados, possibilitando ocultar ou exibir campos antes do envio, clonar elementos para múltiplos fileds.
